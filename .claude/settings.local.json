@@ -3,7 +3,10 @@
     "allow": [
       "Bash(grep -n \"</style>\" *.html)",
       "Bash(ls -1 *.html)",
-      "Bash(python3 -)"
+      "Bash(python3 -)",
+      "Bash(cd \"C:/Users/matpi/OneDrive/Dokumenty/.programowanie/nb.org.pl/nb-main-site\" && sed -i -e 's/Aleja Grunwaldzka 5/ul. Wita Stwosza 23/g' -e 's/al\\\\. Grunwaldzka 5/ul. Wita Stwosza 23/g' -e 's/80-236/80-312/g' *.html && git diff --stat)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
     ]
   }
 }
