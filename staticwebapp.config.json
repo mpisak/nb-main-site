@@ -7,6 +7,7 @@
     { "route": "/dolacz-do-nas",        "rewrite": "/dolacz-do-nas.html" },
     { "route": "/pakiety-partnerskie",  "rewrite": "/pakiety-partnerskie.html" },
     { "route": "/polityka-prywatnosci", "rewrite": "/polityka-prywatnosci.html" },
+    { "route": "/dokumenty",            "rewrite": "/dokumenty.html" },
     { "route": "/rodo",                 "rewrite": "/rodo.html" }
   ]
 }

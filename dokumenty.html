@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Statut, sprawozdania finansowe i dane rejestrowe Fundacji Nexus Biznesu." />
+  <title>Dokumenty fundacji | Fundacja Nexus Biznesu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/png" href="img/logo-light.png" />
+  <link rel="apple-touch-icon" href="img/logo-light.png" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Syne:wght@400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+.legal-body { max-width:780px; margin:0 auto; }
+.legal-body h2 { font-size:clamp(1.3rem,2vw,1.75rem); margin-top:3rem; margin-bottom:.9rem; }
+.legal-body h2:first-child { margin-top:0; }
+.legal-body h3 { font-size:1rem; font-weight:600; font-family:var(--fb); margin:1.4rem 0 .5rem; color:var(--text); }
+.legal-body p { color:var(--muted2); line-height:1.85; margin-bottom:.9rem; font-size:.95rem; }
+.legal-body ul { margin:.6rem 0 1rem 1.5rem; }
+.legal-body ul li { color:var(--muted2); line-height:1.8; margin-bottom:.35rem; font-size:.92rem; }
+.legal-body a { color:var(--green); }
+.legal-section { padding:1.75rem 0; border-bottom:1px solid var(--border); }
+.legal-section:last-child { border-bottom:none; }
+.legal-num { font-family:var(--fd); font-size:.68rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--orange); display:block; margin-bottom:.5rem; }
+.legal-intro { background:var(--surface2); border:1px solid var(--border); border-left:3px solid var(--orange); padding:1.4rem 1.8rem; border-radius:var(--radius); margin-bottom:2.5rem; }
+.legal-intro p { margin:0; font-size:.92rem; }
+.docs-body { max-width:780px; margin:0 auto; }
+.doc-group { margin-top:3rem; }
+.doc-group:first-child { margin-top:0; }
+.doc-group h2 { font-size:clamp(1.3rem,2vw,1.75rem); margin-bottom:1.1rem; }
+.doc-list { display:flex; flex-direction:column; gap:.8rem; }
+.doc { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem 1.5rem; text-decoration:none; color:var(--text); transition:border-color .3s, transform .3s; }
+.doc:hover { border-color:rgba(232,98,26,.4); transform:translateY(-2px); }
+.doc-title { font-family:var(--fd); font-size:1.05rem; font-weight:600; margin-bottom:.2rem; }
+.doc-meta { font-size:.78rem; color:var(--muted); }
+.doc-go { display:inline-flex; align-items:center; gap:.4rem; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--orange); white-space:nowrap; }
+.reg-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+.reg { background:var(--bg); padding:1.2rem 1.5rem; }
+.reg-label { font-family:var(--fd); font-size:.68rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--orange); margin-bottom:.4rem; }
+.reg-val { font-size:.95rem; color:var(--text); line-height:1.5; }
+.reg-val a { color:var(--green); text-decoration:none; }
+@media(max-width:600px) { .doc { flex-direction:column; align-items:flex-start; gap:.8rem; } .reg-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<nav id="navbar">
+  <a href="/" class="nav-logo">
+    <img src="img/logo-light.png" alt="Nexus Biznesu" />
+    <div class="nav-logo-text">Nexus<br><span>Biznesu</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="o-nas">O nas</a></li>
+    <li><a href="projekty">Projekty</a></li>
+    <li><a href="future-horizons">Konferencja</a></li>
+    <li><a href="dolacz-do-nas">Dołącz do nas</a></li>
+    <li><a href="kontakt" class="nav-cta">Kontakt</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="/" onclick="closeNav()">Strona główna</a>
+  <a href="o-nas" onclick="closeNav()">O nas</a>
+  <a href="projekty" onclick="closeNav()">Projekty</a>
+  <a href="future-horizons" onclick="closeNav()">Konferencja</a>
+  <a href="dolacz-do-nas" onclick="closeNav()">Dołącz do nas</a>
+  <a href="kontakt" onclick="closeNav()">Kontakt</a>
+</div>
+<div class="page-hero">
+  <div class="page-hero-bg" style="background:radial-gradient(ellipse at 60% 50%,rgba(251,146,60,.04) 0%,transparent 55%)"></div>
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-inner">
+    <div class="breadcrumb reveal"><a href="/">Strona główna</a><span class="sep"> / </span><span>Dokumenty fundacji</span></div>
+    <div class="label o reveal">Dokumenty</div>
+    <h1 class="reveal d1">Dokumenty<br><em>fundacji</em></h1>
+    <p class="reveal d2" style="color:var(--muted2);font-size:1rem;line-height:1.75;max-width:540px;margin-top:.75rem">Statut, sprawozdania finansowe i dane rejestrowe Fundacji Nexus Biznesu.</p>
+  </div>
+</div>
+<section class="section">
+  <div class="docs-body">
+    <div class="doc-group">
+      <h2 class="reveal">Dokumenty statutowe</h2>
+      <div class="doc-list">
+        <a class="doc reveal d1" href="data/NexusBiznesu_statut_tekstJednolity.pdf" target="_blank" rel="noopener"><div><div class="doc-title">Statut Fundacji Nexus Biznesu</div><div class="doc-meta">Tekst jednolity · PDF · 195 KB</div></div><span class="doc-go">Otwórz <span class="icon" style="width:13px;height:13px"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span></span></a>
+      </div>
+    </div>
+    <div class="doc-group">
+      <h2 class="reveal">Sprawozdania finansowe</h2>
+      <div class="doc-list">
+        <a class="doc reveal d1" href="data/NexusBiznesu_sprawozdanie_finansowe_2025.pdf" target="_blank" rel="noopener"><div><div class="doc-title">Sprawozdanie finansowe za 2025 rok</div><div class="doc-meta">PDF · 68 KB</div></div><span class="doc-go">Otwórz <span class="icon" style="width:13px;height:13px"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span></span></a>
+        <a class="doc reveal d2" href="data/NexusBiznesu_sprawozdanie_finansowe_2024.pdf" target="_blank" rel="noopener"><div><div class="doc-title">Sprawozdanie finansowe za 2024 rok</div><div class="doc-meta">PDF · 71 KB</div></div><span class="doc-go">Otwórz <span class="icon" style="width:13px;height:13px"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span></span></a>
+      </div>
+    </div>
+    <div class="doc-group">
+      <h2 class="reveal">Dane rejestrowe</h2>
+      <div class="reg-grid reveal d1">
+        <div class="reg"><div class="reg-label">Nazwa</div><div class="reg-val">Fundacja Nexus Biznesu</div></div>
+        <div class="reg"><div class="reg-label">Siedziba</div><div class="reg-val">ul. Wita Stwosza 23, 80-312 Gdańsk</div></div>
+        <div class="reg"><div class="reg-label">KRS</div><div class="reg-val">0001120585</div></div>
+        <div class="reg"><div class="reg-label">NIP</div><div class="reg-val">9571176731</div></div>
+        <div class="reg"><div class="reg-label">REGON</div><div class="reg-val">52934855800000</div></div>
+        <div class="reg"><div class="reg-label">E-mail</div><div class="reg-val"><a href="mailto:biuro@nb.org.pl">biuro@nb.org.pl</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="/" class="nav-logo" style="margin-bottom:.75rem">
+        <img src="img/logo-light.png" alt="Nexus Biznesu" style="height:34px;width:34px" />
+        <div class="nav-logo-text" style="font-size:.9rem">Nexus<br><span>Biznesu</span></div>
+      </a>
+      <p>Fundacja wspierająca rozwój młodych ludzi przez edukację, warsztaty i konferencje. Gdańsk, Polska.</p>
+      <div style="display:flex;gap:.5rem;margin-top:1rem">
+        <a href="https://www.facebook.com/nexusbiznesu" target="_blank" rel="noopener" class="soc-icon-btn" title="Facebook"><span class="icon" style="width:16px;height:16px;"><svg viewBox="0 0 24 24" style="width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></span></a>
+        <a href="https://www.instagram.com/nexusbiznesu/" target="_blank" rel="noopener" class="soc-icon-btn" title="Instagram"><span class="icon" style="width:16px;height:16px;"><svg viewBox="0 0 24 24" style="width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></span></a>
+        <a href="https://www.linkedin.com/company/fundacja-nexus-biznesu" target="_blank" rel="noopener" class="soc-icon-btn" title="LinkedIn"><span class="icon" style="width:16px;height:16px;"><svg viewBox="0 0 24 24" style="width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Projekty</h5>
+      <a href="future-horizons">Future Horizons</a>
+      <a href="projekty#academy">Nexus Academy</a>
+      <a href="projekty#warsztaty">Warsztaty Nexus</a>
+    </div>
+    <div class="footer-col">
+      <h5>Fundacja</h5>
+      <a href="o-nas">O nas</a>
+      <a href="/#values">Wartości</a>
+      <a href="kontakt">Kontakt</a>
+    </div>
+    <div class="footer-col">
+      <h5>Kontakt</h5>
+      <p>biuro@nb.org.pl</p>
+      <p>ul. Wita Stwosza 23</p>
+      <p>80-312 Gdańsk</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Fundacja Nexus Biznesu · KRS: 0001120585 · NIP: 9571176731</p>
+    <div class="footer-legal">
+      <a href="polityka-prywatnosci">Polityka prywatności</a>
+      <a href="rodo">RODO</a>
+      <a href="dokumenty">Dokumenty</a>
+    </div>
+  </div>
+</footer>
+<script>
+
+
+// ── SCROLL NAV ──
+const nav = document.getElementById('navbar');
+if (nav) {
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}
+
+// ── MOBILE NAV ──
+function toggleNav() {
+  const m = document.getElementById('mobileMenu'), b = document.getElementById('hamburger');
+  if (!m || !b) return;
+  m.classList.toggle('open'); b.classList.toggle('open');
+  document.body.style.overflow = m.classList.contains('open') ? 'hidden' : '';
+}
+function closeNav() {
+  const m = document.getElementById('mobileMenu'), b = document.getElementById('hamburger');
+  if (!m || !b) return;
+  m.classList.remove('open'); b.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── REVEAL ON SCROLL ──
+document.addEventListener('DOMContentLoaded', () => {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  setTimeout(() => {
+    document.querySelectorAll('.page-hero .reveal, #hero .reveal').forEach(el => el.classList.add('visible'));
+  }, 80);
+
+  const page = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(a => {
+    if (a.getAttribute('href') === page) a.classList.add('active');
+  });
+});
+
+
+</script>
+</body>
+</html>
