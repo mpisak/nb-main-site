@@ -15,7 +15,22 @@
 .soc-icon-btn{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--border);border-radius:3px;color:var(--muted);text-decoration:none;transition:all .2s;}.soc-icon-btn:hover{border-color:var(--green);color:var(--green);}
 
 #conf-hero{min-height:100vh;position:relative;display:flex;align-items:flex-end;padding:0;}
-.conf-hero-img{position:absolute;inset:0;background-image:url('img/future_horizons.jpg');background-size:cover;background-position:center 30%;filter:brightness(.4);}
+.conf-hero-img{position:absolute;inset:0;overflow:hidden;background:#181a15;filter:brightness(.4);}
+.hc-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:0;transition:opacity 1.2s ease;}
+.hc-slide.active{opacity:1;}
+.hc-controls{position:absolute;right:4rem;bottom:2.5rem;z-index:3;display:flex;align-items:center;gap:.5rem;}
+.hc-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(24,26,21,.45);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:border-color .2s,background .2s;}
+.hc-btn:hover,.hc-btn:focus-visible{border-color:var(--orange);background:rgba(232,98,26,.25);}
+.hc-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.hc-dots{display:flex;align-items:center;gap:0;margin:0 .4rem;}
+.hc-dot{width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}
+.hc-dot::before{content:'';width:7px;height:7px;border-radius:100px;background:rgba(255,255,255,.4);transition:width .3s,background .3s;}
+.hc-dot:hover::before{background:rgba(255,255,255,.8);}
+.hc-dot[aria-current="true"]::before{width:22px;background:var(--orange);}
+.hc-pause .i-play{display:none;}
+.hc-pause.paused .i-play{display:block;}
+.hc-pause.paused .i-pause{display:none;}
+@media(prefers-reduced-motion:reduce){.hc-slide{transition:none;}}
 .conf-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(24,26,21,1) 0%,rgba(24,26,21,.5) 40%,transparent 70%);}
 .conf-hero-content{position:relative;z-index:2;padding:5rem 4rem 6rem;max-width:900px;}
 .conf-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(232,98,26,.15);border:1px solid rgba(232,98,26,.4);color:var(--orange);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:.4rem 1rem;border-radius:100px;margin-bottom:1.5rem;}
@@ -61,13 +76,14 @@
 .patron-type{font-size:.67rem;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;}
 
 @media(max-width:900px){
-  .conf-hero-content{padding:5rem 1.5rem 4rem;}
+  .conf-hero-content{padding:5rem 1.5rem 5.5rem;}
+  .hc-controls{right:1.5rem;bottom:1.3rem;}
   .what-grid{grid-template-columns:1fr;gap:3rem;}
   .editions-grid{grid-template-columns:1fr;}
   .target-grid{grid-template-columns:1fr;}
   .patron-grid{grid-template-columns:1fr 1fr;}
 }
-@media(max-width:540px){.patron-grid{grid-template-columns:1fr;}}
+@media(max-width:540px){.patron-grid{grid-template-columns:1fr;}.hc-dots{display:none;}}
 </style>
 </head>
 <body>
@@ -97,8 +113,26 @@
 </div>
 
 <section id="conf-hero">
-  <div class="conf-hero-img"></div>
+  <div class="conf-hero-img" id="hc" aria-hidden="true">
+    <img class="hc-slide active" src="img/fh/fh-00.jpg" srcset="img/fh/fh-00-1280.jpg 1280w, img/fh/fh-00.jpg 1920w" sizes="100vw" alt="" fetchpriority="high">
+    <img class="hc-slide" data-src="img/fh/fh-01.jpg" data-srcset="img/fh/fh-01-1280.jpg 1280w, img/fh/fh-01.jpg 1920w" alt="" decoding="async">
+    <img class="hc-slide" data-src="img/fh/fh-02.jpg" data-srcset="img/fh/fh-02-1280.jpg 1280w, img/fh/fh-02.jpg 1920w" alt="" decoding="async">
+    <img class="hc-slide" data-src="img/fh/fh-03.jpg" data-srcset="img/fh/fh-03-1280.jpg 1280w, img/fh/fh-03.jpg 1920w" alt="" decoding="async">
+    <img class="hc-slide" data-src="img/fh/fh-04.jpg" data-srcset="img/fh/fh-04-1280.jpg 1280w, img/fh/fh-04.jpg 1920w" alt="" decoding="async">
+    <img class="hc-slide" data-src="img/fh/fh-05.jpg" data-srcset="img/fh/fh-05-1280.jpg 1280w, img/fh/fh-05.jpg 1920w" alt="" decoding="async">
+    <img class="hc-slide" data-src="img/fh/fh-06.jpg" data-srcset="img/fh/fh-06-1280.jpg 1280w, img/fh/fh-06.jpg 1920w" alt="" decoding="async">
+    <img class="hc-slide" data-src="img/fh/fh-07.jpg" data-srcset="img/fh/fh-07-1280.jpg 1280w, img/fh/fh-07.jpg 1920w" alt="" decoding="async">
+    <img class="hc-slide" data-src="img/fh/fh-08.jpg" data-srcset="img/fh/fh-08-1280.jpg 1280w, img/fh/fh-08.jpg 1920w" alt="" decoding="async">
+    <img class="hc-slide" data-src="img/fh/fh-09.jpg" data-srcset="img/fh/fh-09-1280.jpg 1280w, img/fh/fh-09.jpg 1920w" alt="" decoding="async">
+    <img class="hc-slide" data-src="img/fh/fh-10.jpg" data-srcset="img/fh/fh-10-1280.jpg 1280w, img/fh/fh-10.jpg 1920w" alt="" decoding="async">
+  </div>
   <div class="conf-hero-overlay"></div>
+  <div class="hc-controls" role="group" aria-label="Zdjęcia z poprzednich edycji">
+    <button type="button" class="hc-btn hc-prev" aria-label="Poprzednie zdjęcie"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <div class="hc-dots"></div>
+    <button type="button" class="hc-btn hc-next" aria-label="Następne zdjęcie"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+    <button type="button" class="hc-btn hc-pause" aria-label="Zatrzymaj pokaz slajdów"><svg class="i-pause" viewBox="0 0 24 24"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg><svg class="i-play" viewBox="0 0 24 24"><polygon points="7 4 19 12 7 20 7 4"/></svg></button>
+  </div>
   <div class="conf-hero-content">
     <div class="breadcrumb" style="margin-bottom:1.5rem;"><a href="/" style="color:rgba(255,255,255,.45)">Strona główna</a> <span style="color:var(--orange)">/</span> <span style="color:rgba(255,255,255,.6)">Future Horizons</span></div>
     <div class="conf-badge">Wydarzenie flagowe Fundacji Nexus Biznesu</div>
@@ -252,6 +286,76 @@ function closeNav() {
   m.classList.remove('open'); b.classList.remove('open');
   document.body.style.overflow = '';
 }
+
+// ── HERO CAROUSEL ──
+(function () {
+  const box = document.getElementById('hc');
+  if (!box) return;
+  const slides = Array.from(box.querySelectorAll('.hc-slide'));
+  const dotsBox = document.querySelector('.hc-dots');
+  const pauseBtn = document.querySelector('.hc-pause');
+  const INTERVAL = 6000;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0, timer = null, playing = !reduce;
+
+  const dots = slides.map((_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'hc-dot';
+    b.setAttribute('aria-label', 'Zdjęcie ' + (i + 1) + ' z ' + slides.length);
+    b.addEventListener('click', () => { go(i); restart(); });
+    dotsBox.appendChild(b);
+    return b;
+  });
+
+  function load(i, cb) {
+    const s = slides[i];
+    if (s.dataset.srcset) { s.sizes = '100vw'; s.srcset = s.dataset.srcset; s.src = s.dataset.src; delete s.dataset.srcset; delete s.dataset.src; }
+    if (s.complete && s.naturalWidth) cb && cb();
+    else if (cb) s.addEventListener('load', cb, { once: true });
+  }
+  function show(i) {
+    slides[cur].classList.remove('active');
+    dots[cur].removeAttribute('aria-current');
+    cur = i;
+    slides[cur].classList.add('active');
+    dots[cur].setAttribute('aria-current', 'true');
+    load((cur + 1) % slides.length);
+  }
+  function go(i) {
+    i = (i + slides.length) % slides.length;
+    if (i === cur) return;
+    load(i, () => show(i));
+  }
+  function tick() { go(cur + 1); }
+  function start() { stop(); if (playing && !document.hidden) timer = setInterval(tick, INTERVAL); }
+  function stop() { clearInterval(timer); timer = null; }
+  function restart() { start(); }
+
+  dots[0].setAttribute('aria-current', 'true');
+  document.querySelector('.hc-prev').addEventListener('click', () => { go(cur - 1); restart(); });
+  document.querySelector('.hc-next').addEventListener('click', () => { go(cur + 1); restart(); });
+
+  function syncPause() {
+    pauseBtn.classList.toggle('paused', !playing);
+    pauseBtn.setAttribute('aria-label', playing ? 'Zatrzymaj pokaz slajdów' : 'Wznów pokaz slajdów');
+  }
+  pauseBtn.addEventListener('click', () => { playing = !playing; syncPause(); start(); });
+  syncPause();
+
+  document.addEventListener('visibilitychange', () => { document.hidden ? stop() : start(); });
+
+  let x0 = null;
+  const hero = document.getElementById('conf-hero');
+  hero.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  hero.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) { go(cur + (dx < 0 ? 1 : -1)); restart(); }
+  }, { passive: true });
+
+  window.addEventListener('load', () => load(1));
+  start();
+})();
 
 // ── REVEAL ON SCROLL ──
 document.addEventListener('DOMContentLoaded', () => {
